@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Status | Highway Vehicle Assistance</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 45px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 28px;
+        }
+
+        .booking-id {
+            background: #eff6ff;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .booking-id strong {
+            color: #1d4ed8;
+        }
+
+        .details {
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            overflow: hidden;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row span:first-child {
+            font-weight: bold;
+            color: #475569;
+        }
+
+        .detail-row span:last-child {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status.completed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status.cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status.assigned {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status.in-progress {
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button, .link-button {
+            flex: 1;
+            min-width: 150px;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        button:hover, .link-button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 20px;
+            color: #dc2626;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px 12px;
+                padding: 20px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .detail-row span:last-child {
+                text-align: left;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Highway Vehicle Assistance</h2>
+    <a href="index.html">Home</a>
+</header>
+
+<div class="container">
+
+    <h1>Booking Status</h1>
+    <p class="subtitle">Track the progress of your roadside assistance request.</p>
+
+    <div class="booking-id">
+        <strong>Booking ID:</strong>
+        <span id="bookingId">Loading...</span>
+    </div>
+
+    <div id="loading" class="loading">
+        Fetching your booking details...
+    </div>
+
+    <div id="bookingDetails" class="details" hidden>
+
+        <div class="detail-row">
+            <span>Customer Name</span>
+            <span id="customerName">-</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Phone Number</span>
+            <span id="phone">-</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Vehicle Type</span>
+            <span id="vehicle">-</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Problem</span>
+            <span id="problem">-</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Booking Date</span>
+            <span id="date">-</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Current Status</span>
+            <span id="status">-</span>
+        </div>
+
+    </div>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <div class="buttons">
+        <button type="button" id="refreshButton" onclick="loadBooking()">
+            Refresh Status
+        </button>
+
+        <a href="trackmechanic.html" class="link-button">
+            Track Mechanic
+        </a>
+    </div>
+
+    <div class="buttons">
+        <a href="index.html" class="link-button">
+            Back to Home
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Highway Vehicle Assistance. All rights reserved.
+</footer>
+
+<script>
+    const API_URL = "http://localhost:5000/api";
+
+    const bookingId = localStorage.getItem("bookingID");
+
+    const bookingIdElement = document.getElementById("bookingId");
+    const loadingElement = document.getElementById("loading");
+    const detailsElement = document.getElementById("bookingDetails");
+    const messageElement = document.getElementById("message");
+    const refreshButton = document.getElementById("refreshButton");
+
+    bookingIdElement.textContent = bookingId || "Not available";
+
+    function displayStatus(status) {
+        const statusElement = document.getElementById("status");
+
+        statusElement.textContent = status || "Pending";
+
+        statusElement.className = "status";
+
+        const normalizedStatus = (status || "Pending")
+            .toLowerCase()
+            .replace(/\s+/g, "-");
+
+        statusElement.classList.add(normalizedStatus);
+    }
+
+    async function loadBooking() {
+        if (!bookingId) {
+            loadingElement.hidden = true;
+            detailsElement.hidden = true;
+            messageElement.textContent =
+                "No booking ID found. Please submit a service request first.";
+            return;
+        }
+
+        refreshButton.disabled = true;
+        refreshButton.textContent = "Refreshing...";
+        loadingElement.hidden = false;
+        loadingElement.textContent = "Fetching your booking details...";
+        messageElement.textContent = "";
+        detailsElement.hidden = true;
+
+        try {
+            const response = await fetch(
+                `${API_URL}/requests/${encodeURIComponent(bookingId)}`
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || "Unable to retrieve booking details."
+                );
+            }
+
+            const booking = result.request || result;
+
+            document.getElementById("customerName").textContent =
+                booking.name || "-";
+
+            document.getElementById("phone").textContent =
+                booking.phone || "-";
+
+            document.getElementById("vehicle").textContent =
+                booking.vehicle || "-";
+
+            document.getElementById("problem").textContent =
+                booking.problem || "-";
+
+            const bookingDate = booking.createdAt
+                ? new Date(booking.createdAt).toLocaleString()
+                : "-";
+
+            document.getElementById("date").textContent = bookingDate;
+
+            displayStatus(booking.status || "Pending");
+
+            detailsElement.hidden = false;
+            loadingElement.hidden = true;
+
+            localStorage.setItem(
+                "bookingDetails",
+                JSON.stringify(booking)
+            );
+
+        } catch (error) {
+            loadingElement.hidden = true;
+            messageElement.textContent =
+                error.message || "Something went wrong. Please try again.";
+        } finally {
+            refreshButton.disabled = false;
+            refreshButton.textContent = "Refresh Status";
+        }
+    }
+
+    loadBooking();
+</script>
+
+</body>
+</html>

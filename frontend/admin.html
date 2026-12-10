@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Highway Vehicle Assistance</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            font-size: 21px;
+        }
+
+        header button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        header button:hover {
+            background: #b91c1c;
+        }
+
+        .login-container {
+            max-width: 420px;
+            margin: 75px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .login-container h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .login-container p {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 16px 0 7px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .primary-button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .primary-button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #loginMessage, #dashboardMessage {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .error {
+            color: #dc2626;
+        }
+
+        .success {
+            color: #15803d;
+        }
+
+        .dashboard {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .dashboard-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-heading h1 {
+            color: #0f172a;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .stat-card p {
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 29px;
+            color: #0f172a;
+        }
+
+        .table-container {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            overflow-x: auto;
+        }
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .table-heading input {
+            max-width: 300px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        .status-select {
+            min-width: 135px;
+            padding: 8px;
+        }
+
+        .update-button {
+            padding: 8px 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .update-button:hover {
+            background: #1d4ed8;
+        }
+
+        .refresh-button {
+            padding: 10px 15px;
+            background: #0f172a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 850px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .login-container {
+                margin: 35px 15px;
+                padding: 25px;
+            }
+
+            .dashboard {
+                padding: 0 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Highway Vehicle Assistance | Admin</h2>
+    <button id="logoutButton" hidden onclick="logout()">Logout</button>
+</header>
+
+<!-- LOGIN SECTION -->
+<div class="login-container" id="loginSection">
+
+    <h1>Admin Login</h1>
+    <p>Sign in to manage customer bookings.</p>
+
+    <form id="loginForm">
+
+        <label for="username">Username</label>
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter admin username"
+            autocomplete="username"
+            required
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter admin password"
+            autocomplete="current-password"
+            required
+        >
+
+        <button type="submit" class="primary-button" id="loginButton">
+            Login
+        </button>
+
+        <p id="loginMessage" role="status" aria-live="polite"></p>
+
+    </form>
+</div>
+
+<!-- DASHBOARD SECTION -->
+<div class="dashboard" id="dashboardSection" hidden>
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Manage roadside assistance requests.</p>
+        </div>
+
+        <button class="refresh-button" onclick="loadBookings()">
+            Refresh Bookings
+        </button>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Total Bookings</p>
+            <h2 id="totalBookings">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending</p>
+            <h2 id="pendingBookings">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>In Progress</p>
+            <h2 id="progressBookings">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed</p>
+            <h2 id="completedBookings">0</h2>
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <div class="table-heading">
+            <h2>Customer Bookings</h2>
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search customer or phone..."
+            >
+        </div>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Vehicle</th>
+                        <th>Problem</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingTableBody">
+                    <tr>
+                        <td colspan="7" class="empty-message">
+                            Loading bookings...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="dashboardMessage" role="status" aria-live="polite"></p>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Highway Vehicle Assistance. All rights reserved.
+</footer>
+
+<script>
+    const API_URL = "http://localhost:5000/api";
+    const TOKEN_KEY = "highwayAdminToken";
+
+    let bookings = [];
+
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const loginForm = document.getElementById("loginForm");
+    const loginButton = document.getElementById("loginButton");
+    const loginMessage = document.getElementById("loginMessage");
+    const dashboardMessage = document.getElementById("dashboardMessage");
+    const logoutButton = document.getElementById("logoutButton");
+    const tableBody = document.getElementById("bookingTableBody");
+    const searchInput = document.getElementById("searchInput");
+
+    function showDashboard() {
+        loginSection.hidden = true;
+        dashboardSection.hidden = false;
+        logoutButton.hidden = false;
+    }
+
+    function showLogin() {
+        loginSection.hidden = false;
+        dashboardSection.hidden = true;
+        logoutButton.hidden = true;
+    }
+
+    function getToken() {
+        return sessionStorage.getItem(TOKEN_KEY);
+    }
+
+    loginForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        loginMessage.textContent = "";
+        loginMessage.className = "";
+
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+
+        loginButton.disabled = true;
+        loginButton.textContent = "Logging in...";
+
+        try {
+            const response = await fetch(`${API_URL}/admin/login`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ username, password })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Invalid login credentials.");
+            }
+
+            const token = result.token || result.accessToken;
+
+            if (!token) {
+                throw new Error("Login response did not contain an authentication token.");
+            }
+
+            sessionStorage.setItem(TOKEN_KEY, token);
+
+            loginMessage.textContent = "Login successful!";
+            loginMessage.className = "success";
+
+            loginForm.reset();
+
+            showDashboard();
+            await loadBookings();
+
+        } catch (error) {
+            loginMessage.textContent =
+                error.message || "Unable to login. Please try again.";
+            loginMessage.className = "error";
+        } finally {
+            loginButton.disabled = false;
+            loginButton.textContent = "Login";
+        }
+    });
+
+    async function loadBookings() {
+        const token = getToken();
+
+        if (!token) {
+            showLogin();
+            return;
+        }
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty-message">Loading bookings...</td>
+            </tr>
+        `;
+
+        dashboardMessage.textContent = "";
+        dashboardMessage.className = "";
+
+        try {
+            const response = await fetch(`${API_URL}/requests`, {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+
+            const result = await response.json();
+
+            if (response.status === 401 || response.status === 403) {
+                sessionStorage.removeItem(TOKEN_KEY);
+                showLogin();
+                throw new Error("Your session has expired. Please log in again.");
+            }
+
+            if (!response.ok) {
+                throw new Error(result.message || "Unable to load bookings.");
+            }
+
+            bookings = Array.isArray(result)
+                ? result
+                : (result.requests || result.bookings || []);
+
+            updateStatistics();
+            displayBookings(bookings);
+
+        } catch (error) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        Could not load bookings.
+                    </td>
+                </tr>
+            `;
+
+            dashboardMessage.textContent = error.message;
+            dashboardMessage.className = "error";
+        }
+    }
+
+    function updateStatistics() {
+        document.getElementById("totalBookings").textContent = bookings.length;
+
+        document.getElementById("pendingBookings").textContent =
+            bookings.filter(b => b.status === "Pending").length;
+
+        document.getElementById("progressBookings").textContent =
+            bookings.filter(b => b.status === "In Progress").length;
+
+        document.getElementById("completedBookings").textContent =
+            bookings.filter(b => b.status === "Completed").length;
+    }
+
+    function displayBookings(data) {
+        tableBody.innerHTML = "";
+
+        if (!data.length) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        No bookings found.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        const allowedStatuses = [
+            "Pending",
+            "Assigned",
+            "In Progress",
+            "Completed",
+            "Cancelled"
+        ];
+
+        data.forEach(booking => {
+            const row = document.createElement("tr");
+
+            const customer = document.createElement("td");
+            customer.textContent = booking.name || "-";
+
+            const phone = document.createElement("td");
+            phone.textContent = booking.phone || "-";
+
+            const vehicle = document.createElement("td");
+            vehicle.textContent = booking.vehicle || "-";
+
+            const problem = document.createElement("td");
+            problem.textContent = booking.problem || "-";
+
+            const date = document.createElement("td");
+            date.textContent = booking.createdAt
+                ? new Date(booking.createdAt).toLocaleDateString()
+                : "-";
+
+            const statusCell = document.createElement("td");
+            const statusSelect = document.createElement("select");
+            statusSelect.className = "status-select";
+
+            allowedStatuses.forEach(status => {
+                const option = document.createElement("option");
+                option.value = status;
+                option.textContent = status;
+                option.selected = status === booking.status;
+                statusSelect.appendChild(option);
+            });
+
+            if (!allowedStatuses.includes(booking.status)) {
+                const option = document.createElement("option");
+                option.value = booking.status || "";
+                option.textContent = booking.status || "Unknown";
+                option.selected = true;
+                statusSelect.appendChild(option);
+            }
+
+            statusCell.appendChild(statusSelect);
+
+            const actionCell = document.createElement("td");
+            const updateButton = document.createElement("button");
+            updateButton.textContent = "Update";
+            updateButton.className = "update-button";
+
+            updateButton.addEventListener("click", async function() {
+                await updateStatus(
+                    booking._id || booking.id,
+                    statusSelect.value,
+                    updateButton
+                );
+            });
+
+            actionCell.appendChild(updateButton);
+
+            row.append(
+                customer,
+                phone,
+                vehicle,
+                problem,
+                date,
+                statusCell,
+                actionCell
+            );
+
+            tableBody.appendChild(row);
+        });
+    }
+
+    async function updateStatus(id, status, button) {
+        if (!id) {
+            dashboardMessage.textContent = "Booking ID is missing.";
+            dashboardMessage.className = "error";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Updating...";
+
+        try {
+            const response = await fetch(
+                `${API_URL}/requests/${encodeURIComponent(id)}/status`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${getToken()}`
+                    },
+                    body: JSON.stringify({ status })
+                }
+            );
+
+            const result = await response.json();
+
+            if (response.status === 401 || response.status === 403) {
+                sessionStorage.removeItem(TOKEN_KEY);
+                showLogin();
+                throw new Error("Session expired. Please log in again.");
+            }
+
+            if (!response.ok) {
+                throw new Error(result.message || "Unable to update status.");
+            }
+
+            dashboardMessage.textContent = "Booking status updated successfully.";
+            dashboardMessage.className = "success";
+
+            await loadBookings();
+
+        } catch (error) {
+            dashboardMessage.textContent = error.message;
+            dashboardMessage.className = "error";
+        } finally {
+            button.disabled = false;
+            button.textContent = "Update";
+        }
+    }
+
+    searchInput.addEventListener("input", function() {
+        const query = searchInput.value.toLowerCase().trim();
+
+        const filtered = bookings.filter(booking => {
+            return (
+                (booking.name || "").toLowerCase().includes(query) ||
+                (booking.phone || "").toLowerCase().includes(query) ||
+                (booking.vehicle || "").toLowerCase().includes(query) ||
+                (booking.problem || "").toLowerCase().includes(query)
+            );
+        });
+
+        displayBookings(filtered);
+    });
+
+    async function logout() {
+        const token = getToken();
+
+        logoutButton.disabled = true;
+
+        try {
+            if (token) {
+                await fetch(`${API_URL}/admin/logout`, {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+            }
+        } catch (error) {
+            console.error("Logout request failed:", error);
+        } finally {
+            sessionStorage.removeItem(TOKEN_KEY);
+            bookings = [];
+            showLogin();
+            dashboardMessage.textContent = "";
+            logoutButton.disabled = false;
+            loginMessage.textContent = "You have logged out.";
+            loginMessage.className = "success";
+        }
+    }
+
+    // Restore the dashboard when a valid session token exists.
+    if (getToken()) {
+        showDashboard();
+        loadBookings();
+    } else {
+        showLogin();
+    }
+</script>
+
+</body>
+</html>

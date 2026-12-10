@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Service Providers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+margin:0;
+}
+
+header{
+background:#0d47a1;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+.container{
+padding:20px;
+text-align:center;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:15px auto;
+border-radius:10px;
+box-shadow:0px 0px 15px rgba(0,0,0,0.2);
+width:300px;
+transition:0.3s;
+}
+
+.card:hover{
+transform: translateY(-8px);
+}
+
+button{
+padding:10px 15px;
+background:#ff5722;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+margin-top:10px;
+width:80%;
+}
+
+button:hover{
+background:#e64a19;
+}
+
+.emergency{
+background:red;
+margin-bottom:20px;
+width:250px;
+}
+
+.back-btn{
+background:#0d47a1;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+🚗 Highway Vehicle Assistance - Service Providers
+</header>
+
+<div class="container">
+
+<!-- Emergency -->
+<button class="emergency" id="emergencyBtn">
+🚨 Emergency Assistance
+</button>
+
+<!-- Provider 1 -->
+<div class="card">
+<h3>Ravi Mechanic</h3>
+<p>Experience: 5 Years</p>
+<p>Service: Engine repair & puncture</p>
+<p>Rating: ⭐4.8</p>
+<p>Price: ₹250</p>
+
+<button class="bookBtn" data-name="Ravi Mechanic">Book Now</button>
+</div>
+
+<!-- Provider 2 -->
+<div class="card">
+<h3>Fuel Delivery Service</h3>
+<p>Service: Emergency Fuel Delivery</p>
+<p>Rating: ⭐4.5</p>
+<p>Price: ₹150 + Fuel Cost</p>
+
+<button class="bookBtn" data-name="Fuel Delivery Service">Book Now</button>
+</div>
+
+<!-- Provider 3 -->
+<div class="card">
+<h3>Express Towing</h3>
+<p>Service: Vehicle Towing</p>
+<p>Rating: ⭐4.9</p>
+<p>Price: ₹500</p>
+
+<button class="bookBtn" data-name="Express Towing">Book Now</button>
+</div>
+
+<button class="back-btn" id="backBtn">
+⬅ Back to Dashboard
+</button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
